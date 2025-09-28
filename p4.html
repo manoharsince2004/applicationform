@@ -1,0 +1,103 @@
+<!-- page3.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Form - Final Review</title>
+    <style>
+        td,th{
+            font-family: Georgia, 'Times New Roman', Times, serif;
+text-align: center;
+color: black;
+background-color: whitesmoke;
+border-color:aquamarine;
+border-radius: 15px;
+        }
+        button{
+		 font-size: 20px;
+            border-radius: 15px;
+            border-color: aqua;
+            color: rgb(4, 15, 15);
+background-color: lawngreen;
+        }
+    </style>
+</head>
+<body style="font-size: 20px; color: beige; background-attachment: fixed; background-image:url(https://lh3.googleusercontent.com/pw/AP1GczOrZOS1IXcDRAkJH7_SIxC8HqQbXNTZtjlDL0iMc72Bfo_F_4K83ptyzvSUFY7Z5jq6H47VvOwL6CymrBGnkazhcXn3wpCJLcqQBn_AWr2-0JfC1spWtJdqme6UrNK_QXffS1AWC9wFbkjkE7Wrd_ft1w=w617-h692-s-no-gm?authuser=0); background-size: 50%; background-position: top; background-repeat: no-repeat; background-color: black; text-color: beige;">
+    <center>
+    <marquee behavior="" direction="right"><h1>Applicant information Review</h1></marquee>
+    <table cellpading="100" cellspacing="40"  style="border-color:white; width:40%; height:80%; background-color:transparent;">
+        <tr><td colspan="2" style="background: transparent;"><img src="" alt="" id="op" style="max-width: 300px; margin-top: 10px;"></img></td></tr>
+    </table>
+    <div id="applicantInfo"></div>
+<br><br>
+    <button type="button" onclick="submitForm()">DONE</button>
+
+    <script>
+       
+        window.onload = function() {
+            const name = sessionStorage.getItem('name');
+            const email = sessionStorage.getItem('email');
+            const fan = sessionStorage.getItem('fan');
+            const mon = sessionStorage.getItem('mon');
+            const mob = sessionStorage.getItem('mob');
+            const nat = sessionStorage.getItem('nat');
+            const caste = sessionStorage.getItem('caste');
+            const dob = sessionStorage.getItem('dob');
+            const gen = sessionStorage.getItem('gen');
+            const x = sessionStorage.getItem('x');
+            const xii = sessionStorage.getItem('xii');
+            const xiii = sessionStorage.getItem('xiii');
+            const m11 = sessionStorage.getItem('m11');
+            const m21 = sessionStorage.getItem('m21');
+            const m31 = sessionStorage.getItem('m31');
+            const tq = sessionStorage.getItem('tq');
+            const brk = sessionStorage.getItem('brk');
+            const sign = sessionStorage.getItem('sign');
+            const bl = sessionStorage.getItem('bl');
+            const role = sessionStorage.getItem('role');
+            const upsrc = sessionStorage.getItem('up');
+            if(upsrc)
+        {
+            document.getElementById('op').src=upsrc;
+        }
+            
+
+
+
+    
+            const applicantInfo = `<table cellpading="100" cellspacing="40" border="1" style="border-color:white; width:40%; height:80%; background-color:transparent;">
+
+                <tr><th>Name:</th><td>${name}</td></tr>
+                <tr><th>Father:</th><td>${fan}</td></tr>
+                <tr><th>Mother:</th><td>${mon}</td></tr>
+                <tr><th>Phone Number:</th><td>${mob}</td></tr>
+                <tr><th>Email:</th><td>${email}</td></tr>
+                <tr><th>Gender:</th><td>${gen}</td></tr>
+                <tr><th>DOB:</th><td>${dob}</td></tr>
+                <tr><th>Nationality:</th><td>${nat}</td></tr>
+                <tr><th>caste:</th><td>${caste}</td></tr>
+                <tr><th>x class:</th><td>${x}</td></tr>
+                <tr><th>x marks:</th><td>${m11}</td></tr>
+                <tr><th>xii class:</th><td>${xii}</td></tr>
+                <tr><th>xii marks:</th><td>${m21}</td></tr>
+                <tr><th>UG:</th><td>${xiii}</td></tr>
+                <tr><th>UG marks:</th><td>${m31}</td></tr>
+                <tr><th>career breaks:</th><td>${brk}</td></tr>
+                <tr><th>backlogs:</th><td>${bl}</td></tr>
+                <tr><th>skills:</th><td>${tq}</td></tr>
+                <tr><th>Role:</th><td>${role}</td></tr>
+                </table>
+            `;  
+            document.getElementById('applicantInfo').innerHTML = applicantInfo;
+        }
+       
+       
+        function submitForm() {
+            alert("Application Submitted!");
+            window.location.href = 'p5.html';
+            sessionStorage.clear();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Application Form</title>
+    <style>
+        input,select{
+		 font-size: 20px;
+            border-radius: 15px;
+            border-color: aqua;
+            color: rgb(4, 15, 15);
+
+        }
+        button{
+		 font-size: 20px;
+            border-radius: 15px;
+            background-color: lawngreen;
+            color: rgb(4, 15, 15);
+
+        }
+	
+    </style>
+</head>
+<body style="font-size: 20px; color: rgb(240, 248, 255); background-attachment: fixed; background-image:url(https://lh3.googleusercontent.com/pw/AP1GczOrZOS1IXcDRAkJH7_SIxC8HqQbXNTZtjlDL0iMc72Bfo_F_4K83ptyzvSUFY7Z5jq6H47VvOwL6CymrBGnkazhcXn3wpCJLcqQBn_AWr2-0JfC1spWtJdqme6UrNK_QXffS1AWC9wFbkjkE7Wrd_ft1w=w617-h692-s-no-gm?authuser=0); background-size: 50%; background-position: top; background-repeat: no-repeat; background-color: black; text-color: beige;">
+    <center>
+<table>
+<label><tr><td><h3><u>Technical Qualifications:</u></td></tr></label>
+<tr><td><input type="checkbox" id="skills" value="python">Python</td></tr>
+<tr><td><input type="checkbox" id="skills" value="c/c++">C/C++</td></tr>
+<tr><td><input type="checkbox" id="skills" value="java">JAVA</td></tr>
+<tr><td><input type="checkbox" id="skills" value="javascript">JAVASCRIPT</td></tr>
+<tr><td><input type="checkbox" id="skills" value="css">CSS</td></tr>
+<tr><td><input type="checkbox" id="skills" value="HTML">HTML</td></tr>
+<tr><td><input type="checkbox" id="skills" value="PHP">PHP</td></tr>
+</table>
+<br>
+<table>
+    <tr>
+        <td><h3> Are there any break in studies?</h3></td>
+        <td>
+            <select name="break" id="brk">
+                <option value="yes">Yes</option>
+                <option value="no" selected>No</option>
+            </select>
+        </td>
+    </tr>
+    <tr>
+        <td><h3> Do you have any pending backlogs currently ?</h3></td>
+        <td>
+            <select name="backlog" id="bl">
+                <option value="yes">Yes</option>
+                <option value="no" selected>No</option>
+            </select>
+        </td>
+    </tr>
+    <tr>
+        <td><h3>Role you prefer:</h3></td>
+        <td>
+            <select name="Role" id="role">
+                <option value="Developer">Developer</option>
+                <option value="Designer" >Designer</option>
+                <option value="Tester">Tester</option>
+                <option value="Data analyst">Data analyst</option>
+            </select>
+        </td>
+    </tr>
+</table>
+<br>
+<table cellpading="10" cellspacing="30" style="border-color:#111010;">
+<tr><td> Photo </td><td bgcolor="white"> <input type="file" name="photo" id="photo"> </td></tr>
+<tr><td> Resume </td><td bgcolor="white"> <input type="file" name="resume" id="resume"></td></tr>
+<tr><td> Digital Signature </td><td bgcolor="white"> <input type="file" name="sign" id="sign"></td></tr>
+<tr><td> Masked Aadhar Card </td><td bgcolor="white"> <input type="file" name="aadhar" id="aadhar"></td></tr>
+<tr><td> Pan Card </td><td bgcolor="white"> <input type="file" name="pan" id="pan"></td></tr>
+</table>
+
+<table cellpading="100" cellspacing="80" style="border-color:#111010;">
+<tr>
+    <td> <button onclick="window.location.href='p1.html'">Previous</button></td>
+   <td><button type="button" onclick="savePage3Data()">submit</button></td>
+</tr>
+</table>
+    
+
+    <script>
+         let upsrc='';
+        document.getElementById("photo").addEventListener("change", function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+
+                // Once the file is read, set the image source to the file data
+                reader.onload = function(e) {
+                    upsrc= e.target.result;
+
+                };
+
+                // Read the file as a Data URL
+                reader.readAsDataURL(file);
+            }
+        });
+        function savePage3Data() {
+            const tq = document.getElementById('skills').value;
+            const role = document.getElementById('role').value;
+            const brk = document.getElementById('brk').value;
+            const bl = document.getElementById('bl').value;
+            const pic = document.getElementById('photo').value;
+            const sign = document.getElementById('sign').value;
+            
+            sessionStorage.setItem('tq', tq);
+            sessionStorage.setItem('role', role);
+            sessionStorage.setItem('brk', brk);
+            sessionStorage.setItem('bl', bl);
+            sessionStorage.setItem('pic', pic);
+            sessionStorage.setItem('sign', sign);
+            sessionStorage.setItem('up', upsrc);
+            window.location.href = 'p4.html';
+            
+       
+        }
+        
+    </script>
+</center>
+</body>
+</html>

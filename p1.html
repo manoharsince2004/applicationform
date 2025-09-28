@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Application Form</title>
+    <style>
+        input,select{
+		 font-size: 20px;
+            border-radius: 15px;
+            border-color: aqua;
+            color: rgb(4, 15, 15);
+required
+        }
+        button{
+		 font-size: 25px;
+            border-radius: 15px;
+            background-color: lawngreen;
+            color: rgb(4, 15, 15);
+
+        }
+	
+    </style>
+</head>
+<body style="font-size: 20px; color: rgb(240, 248, 255); background-attachment: fixed; background-image:url(https://lh3.googleusercontent.com/pw/AP1GczOrZOS1IXcDRAkJH7_SIxC8HqQbXNTZtjlDL0iMc72Bfo_F_4K83ptyzvSUFY7Z5jq6H47VvOwL6CymrBGnkazhcXn3wpCJLcqQBn_AWr2-0JfC1spWtJdqme6UrNK_QXffS1AWC9wFbkjkE7Wrd_ft1w=w617-h692-s-no-gm?authuser=0); background-size: 50%; background-position: top; background-repeat: no-repeat; background-color: black; text-color: beige;">
+<center>
+    <strong>
+<h1>Job Application Form (2025)</h1>
+<table cellpading="100" cellspacing="80" style="border-color:#111010;" >
+   <tr> <td>
+<label>First Name:</label> </td>
+<td><input type="text" placeholder="enter firstname" name="firstname" id="fn" required></td></tr>
+<tr><td><label>Middle Name:</label></td>
+<td><input type="text" placeholder="enter middlename" name="middlename" id="mn" required></td></tr>
+<tr><td><label>Last Name:</label></td>
+<td><input type="text" placeholder="enter lastname" name="lastname" id="ln"></td></tr>
+<tr><td><label>Father Name:</label></td>
+<td><input type="text" placeholder="enter fathername" name="fathername" id="fan" required></td></tr>
+<tr><td><label>Occupation:</label></td>
+<td><input type="text" placeholder="enter father Occupation" name="occupation1" id="occ1" required></td></tr>
+<tr><td><label>Mother Name:</label></td>
+<td><input type="text" placeholder="enter mothername" name="mothername" id="mon" required></td></tr>
+<tr><td><label>Occupation:</label></td>
+<td><input type="text" placeholder="enter mother Occupation" name="occupation2" id="occ2"required></td></tr>
+<tr><td>gender: </td>
+    <td><select name="gender" id="gender">
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="others">Others </option>
+    </select> </td></tr>
+<tr><td><label>Date Of Birth:</label></td>
+<td><input type="date" name="dob" id="dob" required></td></tr>
+<tr><td><label>Mobile Number:</label></td>
+    <td><input type="text" placeholder="enter Mobile no" name="phno" id="mob" size="10" required></td></tr>
+    <tr><td><label>Email:</label></td>
+        <td><input type="email" name="email" id="Email"  required></td></tr>
+<tr><td>Nationality </td>
+<td><input type="text" placeholder="enter nationality" name="nationality" id="nat" required> </td>
+<tr><td>Caste: </td>
+<td><select name="caste" id="caste">
+    <option value="OBC">OBC</option>
+    <option value="SC">SC</option>
+    <option value="ST">ST</option>
+    <option value="others">Others </option>
+</select> </td></tr>
+</table>
+
+
+<h2><u>Address:</u></h2> 
+<table cellpading="100" cellspacing="80" style="border-color:#111010;">
+    <tr>
+        <td>House Number</td>
+        <td><input type="text"  name="hno" id="hno"></td>
+    </tr>
+    <tr>
+        <td>Road/Street/Lane</td>
+        <td><input type="text"  name="road" id="road"></td>
+    </tr>
+    <tr>
+        <td>City</td>
+        <td><input type="text"  name="city" id="city"></td>
+    </tr>
+    <tr>
+        <td>State</td>
+        <td><input type="text"  name="state" id="state"></td>
+    </tr>
+    <tr>
+        <td>Pincode</td>
+        <td><input type="text"  name="pincode" id="pincode" size="6"></td>
+    </tr>
+    <tr>
+        <td>Country</td>
+        <td> <input type="text"  name="country" id="country"></td>
+    </tr>
+</table> 
+   <br><br><button type="button" onclick="savePage1Data()">Next</button>
+    
+
+    <script>
+        function savePage1Data() {
+            const name = document.getElementById('mn').value;
+            const fan = document.getElementById('fan').value;
+            const mon = document.getElementById('mon').value;
+            const gen = document.getElementById('gender').value;
+            const dob = document.getElementById('dob').value;
+            const email = document.getElementById('Email').value;
+            const mob = document.getElementById('mob').value;
+            const caste = document.getElementById('caste').value;
+            const nat = document.getElementById('nat').value;
+            
+            sessionStorage.setItem('name', name);
+            sessionStorage.setItem('fan', fan);
+            sessionStorage.setItem('mon', mon);
+            sessionStorage.setItem('gen', gen);
+            sessionStorage.setItem('dob', dob);
+            sessionStorage.setItem('email', email);
+            sessionStorage.setItem('nat', nat);
+            sessionStorage.setItem('mob', mob);
+            sessionStorage.setItem('caste', caste);
+            // Redirect to the next page (page2.html)
+            window.location.href = 'p2.html';
+        }
+    </script>
+    </center>
+</strong>
+</body>
+</html>
